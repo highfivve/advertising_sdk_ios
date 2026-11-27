@@ -76,7 +76,7 @@ and may result in a lack of service or functionality.
 
 1. In Xcode, select **File > Add Packages...**
 2. Enter the repository URL for this SDK: `https://github.com/highfivve/advertising_sdk_ios.git`
-3. Set the **Dependency Rule** (e.g., "Up to Next Major Version" from `0.0.83`).
+3. Set the **Dependency Rule** (e.g., "Up to Next Major Version" from `0.0.84`).
 4. Choose the target where you want to add the package.
 5. Ensure `HighfivveAdvertising` is added to your target's "Frameworks, Libraries, and Embedded
    Content" section and is set to "Embed & Sign".
@@ -201,6 +201,8 @@ import HighfivveAdvertising
     HighfivveAdvertisingSdk.instance.initialize(
         bundleName: "YOUR_BUNDLE_IDENTIFIER",
         publisherCode: "YOUR_PUBLISHER_CODE" // Provided by Highfivve GmbH
+        // Optional: sizes requested for every slot in addition to the sizes of your publisher config,
+        // e.g. additionalAdSizes: [.mediumRectangle]. The SDK requests no size on its own.
     )
     print("Highfivve Advertising SDK Initialized")
     return true

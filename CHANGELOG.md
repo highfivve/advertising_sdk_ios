@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.84] - 2026-11-27
+
+> **Swift Package Manager only:** this version is not published to CocoaPods (0.0.83 was the last one).
+
+### Added
+
+- `HighfivveAdvertisingSdk.initialize(bundleName:publisherCode:additionalAdSizes:)`: optional list of
+  banner sizes requested for every slot in addition to the sizes of the remote config (e.g. a 300x250 for
+  an app whose config only lists small formats). Empty by default.
+
+### Changed
+
+- **Breaking behaviour change:** the SDK no longer appends a 300x250 medium rectangle to every slot on
+  its own (introduced with 0.0.82). That size was requested for every publisher, whether or not their
+  setup sells it. `HighfivveAdSlot.requestSizes` became `requestSizes(additionalSizes:)`; apps that want
+  the 300x250 pass `HighfivveAdSize.mediumRectangle` as `additionalAdSizes`.
+
 ## [0.0.83] - 2026-11-16
 
 > **This is the last version published to CocoaPods.** CocoaPods trunk becomes read-only on 2026-12-02, so
